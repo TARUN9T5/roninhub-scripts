@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RONINHUB — Gakuran Rhythm</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(164, 40, 38, 0.14), transparent 55%),
+        rgb(239, 236, 228);
+      color: rgb(36, 33, 30);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 580px;
+      background: rgb(223, 216, 198);
+      border: 1.5px solid rgba(36, 33, 30, 0.22);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 18px 42px rgba(36, 33, 30, 0.14);
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: rgb(164, 40, 38);
+      color: rgb(239, 236, 228);
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+    .path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: rgba(36, 33, 30, 0.72);
+    }
+    .callout {
+      background: rgb(36, 33, 30);
+      color: rgb(239, 236, 228);
+      border-left: 4px solid rgb(164, 40, 38);
+      border-radius: 10px;
+      padding: 15px 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .box {
+      background: rgb(239, 236, 228);
+      border: 1px solid rgba(36, 33, 30, 0.18);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(36, 33, 30, 0.68);
+      margin-bottom: 10px;
+    }
+    pre {
+      background: rgb(36, 33, 30);
+      color: rgb(239, 236, 228);
+      padding: 13px 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.45;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
+    .copy-btn {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 14px;
+      background: rgb(164, 40, 38);
+      color: rgb(239, 236, 228);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .copy-btn:hover { opacity: 0.92; }
+    .copy-btn:active { transform: scale(0.99); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(36, 33, 30, 0.14);
+      font-size: 12px;
+      line-height: 1.4;
+      color: rgba(36, 33, 30, 0.82);
+    }
+    .step {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .num {
+      flex: 0 0 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: rgb(36, 33, 30);
+      color: rgb(239, 236, 228);
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 12px;
+      color: rgba(36, 33, 30, 0.65);
+    }
+    .footer span {
+      color: rgb(164, 40, 38);
+      font-weight: 700;
+    }
+    @media (max-width: 520px) {
+      .steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top-row">
+      <span class="badge">RONINHUB</span>
+      <span class="path">/rhythm.lua</span>
+    </div>
+
+    <div class="callout">
+      hey, you shouldn't be in here! you should copy the script below, and then paste it into your executor — no skidding allowed :)
+    </div>
+
+    <section class="box" aria-label="Executor Loadstring">
+      <div class="box-head">
+        <span>Executor Loadstring</span>
+        <span>Roblox Luau</span>
+      </div>
+      <pre id="loadstringCode">loadstring(game:HttpGet("https://rhythm.roninhub.run.place/rhythm.lua", true))()</pre>
+      <button class="copy-btn" id="copyBtn" type="button">Copy Script</button>
+    </section>
+
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <span>Click <strong>Copy Script</strong> to copy the loadstring.</span>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <span>Open your Roblox executor (Delta, etc.) in-game.</span>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <span>Paste into your executor and press Execute.</span>
+      </div>
+    </div>
+
+    <div class="footer">RONINHUB Gakuran · <span>● Ready</span></div>
+  </main>
+
+  <script>
+    const btn = document.getElementById("copyBtn");
+    const codeEl = document.getElementById("loadstringCode");
+
+    btn.addEventListener("click", async () => {
+      const text = codeEl.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      const prev = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    });
+  </script>
+</body>
+</html>
